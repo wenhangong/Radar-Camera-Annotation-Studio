@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar–Camera Annotation Studio</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header>
+ <svg id="logo" viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="#61e1c0" stroke-width="1.8"><circle cx="21" cy="21" r="18"/><circle cx="21" cy="21" r="11" opacity=".6"/><path d="M21 21V3M21 21L37 13M21 35v6M1 21h7M34 21h7"/></g><path fill="#51d9b6" opacity=".32" d="M21 21V3Q34 4 37 13Z"/><circle fill="#fff" cx="21" cy="21" r="3"/><circle fill="#fff" cx="12" cy="14" r="2"/></svg>
+<h1>Radar–Camera <span>Annotation Studio</span></h1>
+<span id="member"></span><span class="grow"></span>
+<span id="saved" role="status">Loading…</span>
+<button id="help" data-icon="keys">Shortcuts</button>
+<button id="export" data-icon="download">Export</button>
+</header>
+<main id="workspaceRoot">
+<div id="draft" hidden><span id="problem"></span>
+<button id="inspect">View draft</button><button id="retry">Retry</button>
+<button id="reload">Reload latest</button><button id="discard">Discard draft</button></div>
+<section class="toolbar">
+<label for="target">Shared ID</label><select id="target" aria-label="Existing shared ID"></select>
+<button id="reuse" data-icon="link">Use ID</button><button id="new" data-icon="plus">New ID</button>
+<button id="unlink">Unlink</button>
+<div class="divider"></div>
+<button id="undo" data-icon="undo" title="Undo" aria-label="Undo"></button>
+<button id="redo" data-icon="redo" title="Redo" aria-label="Redo"></button>
+<span class="grow"></span>
+<span id="summary"></span>
+<select id="filter" aria-label="Filter visible classes"></select>
+<button id="all">Select all</button>
+<button id="focus" data-icon="focus">Focus</button>
+<button id="reset">Fit both</button>
+</section>
+<section id="workspace">
+<article id="camera" class="panel">
+<div class="bar"><i data-icon="camera"></i><strong>Camera</strong><span class="badge" id="count"></span>
+<div class="grow"></div><div class="viewTools"></div></div>
+<div class="bar tools">
+<button id="select" data-icon="pointer">Select</button><button id="camDraw" data-icon="box">Draw</button>
+<button id="edit">Edit</button><button id="cut" title="Split the selected camera or radar rectangle">Cut box</button><select id="cls" aria-label="Class"></select>
+<button id="camDelete" data-icon="trash" aria-label="Delete camera box" title="Delete camera box"></button>
+</div>
+<div class="surface"><canvas id="cam" tabindex="0" aria-label="Camera annotation surface"></canvas><div class="loading"></div></div>
+<div class="meta"><span id="camTime"></span><span id="camSize"></span></div>
+<div class="inspect"><canvas id="camCrop"></canvas><div class="readout"><b id="camInfo"></b>
+<div class="inline"><select id="decision" aria-label="Review status"></select><button id="note" data-icon="note">Note</button></div>
+<span id="status"></span></div></div>
+<div class="observations" id="cList" role="listbox" aria-label="Camera observations" aria-multiselectable="true" tabindex="0"></div>
+</article>
+<div id="split" role="separator" aria-label="Drag to resize"></div>
+<article id="radar" class="panel">
+<div class="bar"><i data-icon="radar"></i><strong>Radar</strong><span class="badge" id="heading">Heading up ↑</span>
+<div class="grow"></div><div class="viewTools"></div></div>
+<div class="bar tools">
+<button id="draw" data-icon="box">Draw</button><button id="solo">Radar only</button>
+<button id="group" data-icon="plus">Component</button><button id="separate" title="Detach the selected radar component">Ungroup</button>
+<button id="radDelete" data-icon="trash" aria-label="Delete radar box" title="Delete radar box"></button>
+</div>
+<div class="surface"><canvas id="rad" tabindex="0" aria-label="Radar annotation surface"></canvas><div class="loading"></div></div>
+<div class="meta"><span id="radTime"></span><span id="radSize"></span></div>
+<div class="inspect"><canvas id="radCrop"></canvas><div class="readout">
+<b id="radInfo"></b><div class="inline"><button id="link" data-icon="link">Link echo</button>
+<button id="confirm" data-icon="check" class="primary">Confirm</button></div><span id="parts"></span></div></div>
+<div class="observations" id="rList" role="listbox" aria-label="Radar echoes" aria-multiselectable="true" tabindex="0"></div>
+</article>
+</section>
+<section class="timeline">
+<div class="inline">
+<button id="prev" data-icon="prev">Previous</button>
+<label for="jump">Frame</label><input id="jump" maxlength="4" inputmode="numeric">
+<button id="next" data-icon="next" class="primary">Next</button>
+<span id="delta"></span><div class="grow"></div>
+<button id="back" title="Preview earlier">−1</button>
+<span id="context"></span>
+<button id="ahead" title="Preview later">+1</button><button id="return">Return to edit</button>
+</div>
+<div id="strip" aria-label="Read-only context"></div>
+</section>
+<div id="message" role="status"></div>
+</main>
+<dialog id="modal"><div class="inline"><h2 class="grow" id="title"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
+<script type="module" src="/app.js"></script>
+</body></html>
